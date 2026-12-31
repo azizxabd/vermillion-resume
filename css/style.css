@@ -1,0 +1,194 @@
+/* Colours come from js/themes.js. Sizes and spacing are here. */
+
+/* Fonts are included, so the page works offline and contacts no other site. */
+@font-face { font-family: Stoke; src: url(../fonts/stoke-latin-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Stoke; src: url(../fonts/stoke-latin.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Habibi; src: url(../fonts/habibi-latin-ext.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Habibi; src: url(../fonts/habibi-latin.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Habibi's own digits rise and fall. These sit level, which suits dates and figures. */
+@font-face { font-family: "Level digits"; src: url(../fonts/level-digits.woff2) format("woff2"); font-display: swap; unicode-range: U+30-39; size-adjust: 89%; }
+
+:root {
+  --heading-font: Stoke, Georgia, serif;
+  --body-font: "Level digits", Habibi, Georgia, serif;
+  --page-width: 1200px;
+  --side-space: clamp(20px, 3.9vw, 56px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17.5px/1.5 var(--body-font); font-synthesis: none; overflow-wrap: break-word;
+}
+body.ends-tint { background: var(--tint); }
+body.ends-dark { background: var(--dark); }
+h1, h2, h3, p, ul { margin: 0; }
+p, li { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--side-space); }
+
+/* Stoke has no bold, so the browser thickens it. The large name and small labels
+   need less, and use a thin outline instead. */
+h1, h2, h3, strong, .subtitle, .result, .status, .button, .monogram { font-family: var(--heading-font); font-weight: 400; }
+h2, .what h3, strong, .result { font-weight: 700; font-synthesis: weight; }
+strong { font-size: 0.92em; }
+
+/* Header */
+.top { background: var(--accent); color: var(--on-accent); }
+.top-inner { padding-top: 44px; padding-bottom: 46px; display: flex; flex-wrap: wrap; gap: 28px 72px; justify-content: space-between; align-items: flex-end; }
+.who { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.name-row { display: flex; align-items: center; gap: 20px; }
+.name-row h1 { min-width: 0; font-size: clamp(37px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.032em; -webkit-text-stroke: 0.018em currentColor; }
+.photo { flex: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
+.monogram { display: grid; place-items: center; background: var(--on-accent); color: var(--button-text); font-size: 24px; line-height: 1; -webkit-text-stroke: 0.02em currentColor; }
+.intro { max-width: 30em; font-size: clamp(19.5px, 1.75vw, 24px); line-height: 1.35; }
+.contact { display: flex; flex-direction: column; gap: 10px; font-size: 16.5px; min-width: 0; }
+.contact a:not(.button) { padding: 7px 0; text-underline-offset: 5px; }
+.status { font-size: 14.6px; -webkit-text-stroke: 0.018em currentColor; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; max-width: 20em; }
+.button {
+  min-height: 46px; padding: 0 20px; border: 0; border-radius: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--on-accent); color: var(--button-text);
+  font-size: 14.6px; line-height: 1.5; text-decoration: none; -webkit-text-stroke: 0.018em currentColor;
+}
+.button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Sections */
+.section { --s-ink: var(--ink); --s-text: var(--text); --s-muted: var(--muted); --s-accent: var(--accent-on-paper); --s-line: var(--accent); --s-rule: var(--rule); background: var(--paper); color: var(--s-ink); padding: 1px 0 72px; }
+.on-tint { --s-muted: var(--text); --s-accent: var(--accent-on-tint); --s-rule: var(--rule-on-tint); background: var(--tint); padding-bottom: 60px; }
+.on-dark { --s-ink: var(--on-dark); --s-text: var(--on-dark-muted); --s-muted: var(--on-dark-muted); --s-accent: var(--accent-on-dark); --s-line: var(--accent-on-dark); --s-rule: var(--rule-on-dark); background: var(--dark); padding-bottom: 56px; }
+h2 { margin: 60px 0 18px; font-size: 30px; line-height: 1.5; letter-spacing: -0.018em; }
+
+.entry { display: flex; flex-wrap: wrap; gap: 14px 40px; padding: 28px 0 30px; border-top: 1px solid var(--s-rule); }
+.entry.current { border-top: 3px solid var(--s-line); }
+.when { flex: 0 0 140px; display: flex; flex-direction: column; gap: 2px; padding-top: 5px; font-size: 15.5px; color: var(--s-muted); }
+.date { color: var(--s-text); }
+.current .date { color: var(--s-accent); }
+.what { flex: 1.1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.what h3 { font-size: 22.6px; line-height: 1.15; letter-spacing: -0.01em; }
+.what h3 a { text-decoration-thickness: 1px; }
+.subtitle { font-size: 14.6px; line-height: 1.5; -webkit-text-stroke: 0.008em currentColor; }
+.what p, .what ul { color: var(--s-text); max-width: 35em; }
+.what ul { padding-left: 1.1em; }
+.what li + li { margin-top: 4px; }
+.what li::marker { color: var(--s-accent); }
+.result { padding-top: 4px; font-size: 15.4px; letter-spacing: -0.004em; color: var(--s-accent); }
+.side { flex: 1 1 340px; min-width: 0; }
+
+/* Tablets: the picture moves below the text and lines up with it. */
+@media screen and (min-width: 640px) and (max-width: 997px) {
+  .side { flex: 0 0 calc(100% - 180px); margin-left: 180px; }
+}
+
+.cards { display: flex; flex-wrap: wrap; gap: 26px 40px; }
+.card { flex: 1 1 270px; border-top: 1px solid var(--s-rule); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.card p { font-size: 15px; line-height: 1.45; color: var(--s-text); text-wrap: balance; }
+
+/* Visuals */
+.picture { display: block; width: 100%; height: 230px; object-fit: cover; }
+.panel { --panel-mark-text: var(--panel-mark); background: var(--panel-bg); color: var(--panel-fg); padding: 20px 22px; }
+.panel svg { display: block; width: 100%; height: auto; }
+.panel svg text { font-family: var(--body-font); }
+.panel .pdf-only { display: none; }
+.panel-accent { --panel-mark-text: var(--on-accent); --panel-bg: var(--accent); --panel-fg: var(--on-accent); --panel-mark: var(--on-accent-mark); --panel-soft: var(--on-accent); --panel-dim: var(--on-accent); --panel-line: var(--on-accent-line); --panel-track: var(--on-accent-track); }
+.panel-dark { --panel-bg: var(--dark); --panel-fg: var(--on-dark); --panel-mark: var(--accent-on-dark); --panel-soft: var(--on-dark-muted); --panel-dim: var(--on-dark-dim); --panel-line: var(--rule-on-dark); --panel-track: var(--track-on-dark); }
+.panel-light { --panel-bg: var(--light); --panel-fg: var(--ink); --panel-mark: var(--accent-on-light); --panel-soft: var(--text); --panel-dim: var(--muted); --panel-line: var(--rule-on-tint); --panel-track: var(--tint); }
+.on-dark .panel-dark { padding: 0; }
+.bars { display: flex; flex-direction: column; gap: 22px; }
+.bar { display: flex; flex-direction: column; gap: 10px; }
+.bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; font-size: 15.5px; }
+.bar-note { color: var(--panel-dim); }
+.bar-value { color: var(--panel-soft); }
+.highlight .bar-value { color: var(--panel-mark-text); }
+.bar-track { height: 22px; display: flex; background: var(--panel-track); }
+.from-right .bar-track { justify-content: flex-end; }
+.bar-fill { min-width: 1px; background: var(--panel-soft); }
+.highlight .bar-fill { background: var(--panel-mark); }
+.bar-caption { font-size: 14.5px; }
+
+/* Messages for whoever is editing the resume */
+.notice, .broken { font: 16px/1.5 system-ui, sans-serif; color: #1A1210; background: #FFF3C4; }
+.notice { padding: 14px 20px; }
+.notice ul { margin: 4px 0 0; padding-left: 20px; }
+.notice strong, .broken h1 { font: 600 1em system-ui, sans-serif; -webkit-text-stroke: 0; }
+.broken { min-height: 100vh; padding: 15vh 24px 0; }
+.broken > * { max-width: 620px; margin: 0 auto 12px; }
+.broken h1 { font-size: 28px; }
+
+/* The ?customize panel */
+.customize { position: fixed; right: 16px; bottom: 16px; z-index: 10; width: 290px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: auto; padding: 14px 16px; background: #FFFFFF; color: #1A1A1A; border: 1px solid #1A1A1A; font: 14px/1.4 system-ui, sans-serif; }
+.customize summary { cursor: pointer; font-weight: 600; }
+.customize[open] summary { margin-bottom: 12px; }
+.customize button { font: inherit; color: inherit; cursor: pointer; background: #FFFFFF; border: 1px solid #BBBBBB; padding: 6px 8px; }
+.customize button:hover { border-color: #1A1A1A; }
+.cz-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cz-themes button { display: flex; align-items: center; gap: 8px; text-transform: capitalize; }
+.cz-themes button[aria-pressed="true"] { border-color: #1A1A1A; box-shadow: inset 0 0 0 1px #1A1A1A; }
+.cz-swatch { display: flex; border: 1px solid #BBBBBB; }
+.cz-swatch i { width: 8px; height: 16px; }
+.cz-colors { display: flex; justify-content: space-between; margin: 14px 0; }
+.cz-colors label { display: flex; flex-direction: column; align-items: center; gap: 3px; text-transform: capitalize; }
+.cz-colors input { width: 46px; height: 30px; padding: 2px; border: 1px solid #BBBBBB; background: none; cursor: pointer; }
+.cz-font { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.cz-font input { width: 150px; font: inherit; padding: 5px 7px; border: 1px solid #BBBBBB; }
+.customize p { margin: 14px 0 6px; color: #555555; font-size: 13px; }
+.customize textarea { width: 100%; font: 12px/1.5 ui-monospace, Consolas, monospace; padding: 8px; border: 1px solid #BBBBBB; resize: vertical; }
+.customize .cz-copy { width: 100%; margin-top: 6px; background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A; }
+
+/* PDF and printing: coloured header, white paper, tighter spacing */
+@media print {
+  @page { margin: 0.45in 0; }
+  @page :first { margin-top: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .notice, .customize, .contact .button, .monogram { display: none; }
+  /* The outline would write every heading into the PDF twice, and hiring software
+     would read it twice. The browser's own thickening does not. */
+  h1, h3, .subtitle, .status { -webkit-text-stroke: 0 !important; }
+  h1, .status { font-weight: 700; font-synthesis: weight; }
+  :root { --side-space: 0.5in; --page-width: none; }
+  body, body.ends-tint, body.ends-dark { background: #FFFFFF; font-size: 12.4px; line-height: 1.42; }
+
+  .top-inner { flex-wrap: nowrap; gap: 36px; padding-top: 26px; padding-bottom: 24px; }
+  .who { flex: 1 1 0; gap: 11px; }
+  .contact { flex: none; gap: 3px; font-size: 12px; }
+  .contact a:not(.button) { padding: 1px 0; }
+  .name-row { gap: 13px; }
+  .name-row h1 { font-size: 35px; }
+  .photo { width: 44px; height: 44px; }
+  .monogram { font-size: 16px; }
+  .intro { font-size: 14.6px; }
+  .status { font-size: 11.4px; }
+
+  .section { --s-ink: var(--print-ink); --s-text: var(--print-text); --s-muted: var(--print-muted); --s-accent: var(--print-accent); --s-line: var(--accent); --s-rule: var(--print-rule); background: none; padding: 0; }
+  h2 { margin: 17px 0 7px; font-size: 18.5px; break-after: avoid; }
+  .entry { flex-wrap: nowrap; gap: 20px; padding: 10px 0 11px; break-inside: avoid; }
+  .entry.current { border-top-width: 2px; }
+  .when { flex-basis: 96px; padding-top: 2px; font-size: 11.4px; gap: 0; }
+  .what { flex: 1 1 0; gap: 3px; }
+  .what h3 { font-size: 15.4px; }
+  .what li + li { margin-top: 1px; }
+  .subtitle, .result { font-size: 11.4px; }
+  .result { padding-top: 1px; }
+  .side { flex: 0 0 218px; }
+  .picture { height: 118px !important; }
+  .panel, .on-dark .panel-dark { padding: 11px 12px; }
+  /* Drawings shrink in the PDF, so these use a version with larger labels. */
+  .panel .screen-only { display: none; }
+  .panel .pdf-only { display: block; }
+  .panel svg .label { font-size: 36px; }
+  .bars { gap: 9px; }
+  .bar { gap: 4px; }
+  .bar-top { font-size: 10.4px; }
+  .bar-track { height: 11px; }
+  .bar-caption { font-size: 9.6px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px 20px; }
+  .card { padding-top: 6px; gap: 1px; break-inside: avoid; }
+  .card p { font-size: 11.4px; }
+
+  .no-visuals-in-pdf .has-visual { display: none; }
+}

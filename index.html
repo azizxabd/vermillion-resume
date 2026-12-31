@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Edit these three lines. Search engines and link previews (LinkedIn, Slack) read them. -->
+<title>Robin Vale - Resume</title>
+<meta name="description" content="Robotics engineer in Portland.">
+<meta property="og:title" content="Robin Vale - Resume">
+
+<meta property="og:type" content="profile">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="resume"></div>
+<noscript><p style="padding:2rem">This resume needs JavaScript turned on to display.</p></noscript>
+
+<!-- Remembers a typo in resume.js so the page can tell you which line it is on. -->
+<script>
+window.addEventListener("error", function (e) {
+  if (e.message && !window.RESUME_ERROR) window.RESUME_ERROR = { message: e.message, line: e.lineno };
+});
+</script>
+<script src="resume.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/render.js"></script>
+</body>
+</html>
